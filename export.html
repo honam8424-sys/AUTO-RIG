@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preparation Export | AI Layer Studio</title>
+    <meta name="description" content="Prepare Adobe-compatible PSD exports with companion manifests for production pipelines." />
+    <link rel="canonical" href="https://ai-layer-studio.local/export.html" />
+    <meta property="og:title" content="Preparation Export | AI Layer Studio" />
+    <meta
+      property="og:description"
+      content="Prepare Adobe-compatible PSD packages from validated character layers."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ai-layer-studio.local/export.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Preparation Export",
+        "description": "Adobe PSD export readiness plus companion manifest delivery bundle review."
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" data-sidebar data-current="export" aria-label="Primary navigation"></aside>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Adobe package</p>
+            <h1 id="page-title">Preparation export readiness</h1>
+            <p class="summary">
+              Final checks confirm layer count, mouth-layer rules, safe naming, stack order, and
+              target app compatibility before delivery. The ZIP package keeps the PSD primary and includes Adobe, interchange, readiness, image-preparation, and visual-quality manifests.
+            </p>
+          </div>
+          <button type="button" class="primary-action" data-create-psd>
+            <span class="button-icon icon-export" aria-hidden="true"></span>
+            Create Package
+          </button>
+        </header>
+
+        <div class="tool-row" aria-label="Export tools">
+          <div class="tool-group" role="group" aria-label="Export package filter">
+            <div class="segmented-control" aria-label="Export readiness">
+              <button type="button" aria-pressed="true">Package</button>
+              <button type="button" aria-pressed="false">Manifest</button>
+              <button type="button" aria-pressed="false">Warnings</button>
+            </div>
+            <select class="filter-select" aria-label="Export target application">
+              <option>Photoshop PSD</option>
+              <option>After Effects PSD</option>
+              <option>Character Animator PSD</option>
+              <option>Illustrator PSD</option>
+            </select>
+          </div>
+          <div class="tool-group icon-tool-group" role="group" aria-label="Export quick actions">
+            <button class="icon-button icon-check" type="button" aria-label="Run release checks" data-focus-target="[data-export-checks]"></button>
+            <button class="icon-button icon-alert" type="button" aria-label="Review export blockers" data-focus-target="[data-export-evidence]"></button>
+            <button class="icon-button icon-export" type="button" aria-label="Create preparation package" data-click-target="[data-create-psd]"></button>
+          </div>
+        </div>
+
+        <section class="operations-hero export-hero" aria-label="Export package visualization">
+          <div class="package-card" aria-hidden="true">
+            <span class="file-tab">PSD</span>
+            <span class="file-line line-one"></span>
+            <span class="file-line line-two"></span>
+            <span class="file-line line-three"></span>
+            <span class="file-badge">Pending</span>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">Contract evidence</p>
+            <h2 data-export-filename>No processed artwork</h2>
+            <p data-export-summary>
+              Process Image first so Adobe-safe layer names, deterministic stack indices,
+              PSD compatibility, and companion validation files can be verified.
+            </p>
+            <div class="tool-strip" data-export-strip>
+              <span>Layer count pending</span>
+              <span>Warnings pending</span>
+              <span>Package pending</span>
+            </div>
+            <dl class="evidence-grid" data-export-evidence aria-label="Runtime and PSD evidence">
+              <div>
+                <dt>Runtime</dt>
+                <dd>Waiting for Process Image</dd>
+              </div>
+              <div>
+                <dt>Model evidence</dt>
+                <dd>Not verified</dd>
+              </div>
+              <div>
+                <dt>PSD parser</dt>
+                <dd>Not inspected</dd>
+              </div>
+              <div>
+                <dt>Visual preview</dt>
+                <dd>Waiting for layer evidence</dd>
+              </div>
+              <div>
+                <dt>Fill repair</dt>
+                <dd>Waiting for cutout fill evidence</dd>
+              </div>
+              <div>
+                <dt>Handoff</dt>
+                <dd>Review required</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="layout-grid">
+          <section class="panel" aria-labelledby="export-title">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Readiness report</p>
+                <h2 id="export-title">Release checks</h2>
+                <p>The core export contract can be mirrored by API and worker flows.</p>
+              </div>
+              <span class="status warn" data-export-status>Pending</span>
+            </div>
+            <ul class="check-list" data-export-checks>
+              <li>Layer count: waiting for processed artwork.</li>
+              <li>Mouth rule: waiting for a reviewed layer manifest.</li>
+              <li>Names: waiting for Adobe-safe plus-prefixed layers.</li>
+              <li>Stack order: waiting for deterministic layer evidence.</li>
+              <li>Cutout fill repair: waiting for layer fill evidence.</li>
+              <li>Compatibility: Photoshop, After Effects, Character Animator, Illustrator.</li>
+            </ul>
+          </section>
+
+          <aside class="panel" aria-labelledby="package-title">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Package contents</p>
+                <h2 id="package-title">Delivery bundle</h2>
+                <p>PSD plus Adobe handoff, interchange, readiness, visual-quality, image-preparation, and source metadata companions.</p>
+              </div>
+            </div>
+            <div class="activity-list" data-package-contents>
+              <article class="activity-item">
+                <div>
+                  <strong>Package evidence</strong>
+                  <p>Process Image must create a reviewed layer manifest before delivery files are ready.</p>
+                </div>
+                <span class="status warn">Pending</span>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <section class="panel" aria-labelledby="export-states-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Release states</p>
+              <h2 id="export-states-title">Package feedback</h2>
+              <p>Export feedback stays centered on Adobe-ready delivery and validation evidence.</p>
+            </div>
+          </div>
+          <div class="state-grid">
+            <article class="state-card" aria-label="PSD package creation state">
+              <strong>Creating package</strong>
+              <span class="skeleton-line"></span>
+              <span class="skeleton-line short"></span>
+              <p>Writing layered PSD, manifest, and sanitized source notes.</p>
+            </article>
+            <article class="state-card" aria-label="No export package state">
+              <span class="empty-icon" aria-hidden="true"></span>
+              <strong>No package yet</strong>
+              <p>Complete layer review before release artifacts are generated.</p>
+            </article>
+            <article class="state-card" aria-label="Export error state">
+              <span class="review-icon" aria-hidden="true"></span>
+              <strong>Export blocked</strong>
+              <p>Blocking warnings keep the PSD package from being created prematurely.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

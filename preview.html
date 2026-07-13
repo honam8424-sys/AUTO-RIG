@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Layer Preview | AI Layer Studio</title>
+    <meta name="description" content="Preview Adobe-ready character layers before PSD export." />
+    <link rel="canonical" href="https://ai-layer-studio.local/preview.html" />
+    <meta property="og:title" content="Layer Preview | AI Layer Studio" />
+    <meta
+      property="og:description"
+      content="Review semantic layer names, stack order, confidence, and PSD readiness warnings."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ai-layer-studio.local/preview.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Layer Preview",
+        "description": "Adobe-ready layer preview and validation workflow."
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" data-sidebar data-current="preview" aria-label="Primary navigation"></aside>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Layer readiness</p>
+            <h1 id="page-title">Review separated layers</h1>
+            <p class="summary" data-preview-summary>
+              Confirm semantic names, stack order, confidence, and warning states before the
+              Adobe-ready PSD contract is created.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="./upload.html">Replace source</a>
+            <button class="button secondary" type="button" data-reprocess-trigger>Reprocess</button>
+            <a class="button primary-action" href="./export.html">Prepare export</a>
+          </div>
+        </header>
+
+        <div class="tool-row" aria-label="Layer preview tools">
+          <div class="tool-group" role="group" aria-label="Layer filter">
+            <div class="segmented-control" aria-label="Preview layer groups">
+              <button type="button" aria-pressed="true">All layers</button>
+              <button type="button" aria-pressed="false">Warnings</button>
+              <button type="button" aria-pressed="false">Reviewed</button>
+            </div>
+            <select class="filter-select" aria-label="Preview stack order">
+              <option>Stack order</option>
+              <option>Confidence low to high</option>
+              <option>Category group</option>
+            </select>
+          </div>
+          <div class="tool-group icon-tool-group" role="group" aria-label="Preview quick actions">
+            <button class="icon-button icon-check" type="button" aria-label="Focus layer manifest" data-focus-target="[data-layer-manifest-body]"></button>
+            <button class="icon-button icon-alert" type="button" aria-label="Open warning list" data-focus-target="[data-preview-health-list]"></button>
+            <button class="icon-button icon-export" type="button" aria-label="Prepare PSD export" data-tool-action="export"></button>
+          </div>
+        </div>
+
+        <section class="process-card" aria-labelledby="preview-process-title">
+          <div class="process-copy">
+            <p class="eyebrow">Preparation flow</p>
+            <h2 id="preview-process-title">From source artwork to reviewed PSD layers</h2>
+            <p>
+              Each preview run keeps the original image, separated layer stack, and Adobe delivery
+              checks visible in one compact handoff path.
+            </p>
+          </div>
+          <div class="process-track" aria-label="Source image to separated layers to Adobe PSD review">
+            <article class="process-step source-step">
+              <span class="process-icon" aria-hidden="true"></span>
+              <strong>Source image</strong>
+              <small>Uploaded artwork is treated as untrusted input and inspected before splitting.</small>
+            </article>
+            <article class="process-step layers-step">
+              <span class="process-icon" aria-hidden="true"></span>
+              <strong>Separated layers</strong>
+              <small>Named regions are ordered into a PSD-safe stack with review notes.</small>
+            </article>
+            <article class="process-step psd-step">
+              <span class="process-icon" aria-hidden="true"></span>
+              <strong>PSD review</strong>
+              <small>Warnings stay visible until the package is ready for Adobe handoff.</small>
+            </article>
+          </div>
+        </section>
+
+        <div class="layout-grid preview-grid">
+          <section class="panel" aria-labelledby="artboard-title">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Character artboard</p>
+                <h2 id="artboard-title">Transparent canvas preview</h2>
+                <p data-preview-source-copy>Preview separated artwork regions on a checkerboard canvas.</p>
+              </div>
+              <span class="status warn">Waiting for source</span>
+            </div>
+            <div class="canvas-preview" aria-label="Layered artwork preview">
+              <div class="layer-rail" aria-label="Visible layer groups" data-layer-rail>
+                <span class="rail-chip active">Body</span>
+                <span class="rail-chip">Face</span>
+                <span class="rail-chip">Mouth</span>
+                <span class="rail-chip">Left hand</span>
+                <span class="rail-chip">Extras</span>
+              </div>
+              <div class="artboard" data-preview-artboard>
+                <div class="character-shape" aria-hidden="true">
+                  <span class="part head"></span>
+                  <span class="part torso"></span>
+                  <span class="part arm-left"></span>
+                  <span class="part arm-right"></span>
+                  <span class="part leg-left"></span>
+                  <span class="part leg-right"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel" aria-labelledby="health-title">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Validation health</p>
+                <h2 id="health-title">Resolve before export</h2>
+                <p>Warnings are deliberately visible so the PSD contract is not accepted blindly.</p>
+              </div>
+            </div>
+            <div class="readiness-meter" aria-label="Readiness score" data-readiness-meter>
+              <span style="--value: 0%"></span>
+            </div>
+            <article class="activity-item readiness-current-state" aria-label="Current preparation readiness">
+              <div>
+                <strong data-readiness-status>Process required</strong>
+                <p data-readiness-detail>Press Process Image to generate layer names, order, masks, and export evidence.</p>
+              </div>
+              <span class="status warn">Live</span>
+            </article>
+            <div class="activity-list" data-preview-health-list>
+              <article class="activity-item warning-row">
+                <div>
+                  <strong>Layer evidence</strong>
+                  <p>Process Image must run before validation can pass.</p>
+                </div>
+                <span class="status warn">Review</span>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <section class="panel" aria-labelledby="layers-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Layer manifest</p>
+              <h2 id="layers-title">Detected layers</h2>
+              <p>Production layer manifest prepared for Adobe-compatible export.</p>
+            </div>
+            <div class="tool-group" role="group" aria-label="Manual layer editing tools">
+              <button class="button secondary" type="button" data-edit-labels>Edit labels</button>
+              <button class="button secondary" type="button" data-merge-layers>Merge selected</button>
+              <button class="button secondary" type="button" data-delete-layers>Delete selected</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Select</th>
+                  <th>Stack</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Confidence</th>
+                  <th>Operator note</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody data-layer-manifest-body>
+                <tr>
+                  <td colspan="7">
+                    Process Image must create a reviewed layer manifest before layer rows are available.
+                  </td>
+                </tr>
+          </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="review-states-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Review states</p>
+              <h2 id="review-states-title">Layer analysis feedback</h2>
+              <p>Operators can distinguish analysis progress, clean results, and export blockers.</p>
+            </div>
+          </div>
+          <div class="state-grid">
+            <article class="state-card" aria-label="Layer analysis loading state">
+              <strong>Analyzing layers</strong>
+              <span class="skeleton-line"></span>
+              <span class="skeleton-line short"></span>
+              <p>Detecting semantic regions and stack order for PSD output.</p>
+            </article>
+            <article class="state-card" aria-label="No warnings state">
+              <span class="empty-icon" aria-hidden="true"></span>
+              <strong>Clean after review</strong>
+              <p>This state appears only after detected layers satisfy naming, mouth, and stack constraints.</p>
+            </article>
+            <article class="state-card" aria-label="Export blocker state">
+              <span class="review-icon" aria-hidden="true"></span>
+              <strong>Export paused</strong>
+              <p>Resolve stack-depth warnings before creating the Adobe-ready PSD package.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

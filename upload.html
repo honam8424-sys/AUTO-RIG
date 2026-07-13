@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Upload Artwork | AI Layer Studio</title>
+    <meta name="description" content="Upload character or object artwork for image-to-PSD layer preparation." />
+    <link rel="canonical" href="https://ai-layer-studio.local/upload.html" />
+    <meta property="og:title" content="Upload Artwork | AI Layer Studio" />
+    <meta
+      property="og:description"
+      content="Secure intake for PNG, JPEG, WebP, AVIF, TIFF, and BMP artwork before layer splitting and PSD preparation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ai-layer-studio.local/upload.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Upload Artwork",
+        "description": "Secure source intake for image-to-PSD artwork preparation."
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" data-sidebar data-current="upload" aria-label="Primary navigation"></aside>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Source intake</p>
+            <h1 id="page-title">Upload artwork for layer splitting</h1>
+            <p class="summary">
+              Accept one character or object source image, screen it as untrusted input, and prepare
+              a clean handoff into background removal, layer splitting, naming, and stack ordering.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="./projects.html">Recent uploads</a>
+            <button class="button primary-action" type="button" data-process-trigger>Process Image</button>
+            <a class="button" data-review-link aria-disabled="true" role="link">Review layers</a>
+          </div>
+        </header>
+
+        <div class="tool-row" aria-label="Upload tools">
+          <div class="tool-group" role="group" aria-label="Upload mode">
+            <div class="segmented-control" aria-label="Source policy">
+              <button type="button" aria-pressed="true">Strict</button>
+              <button type="button" aria-pressed="false">Review</button>
+              <button type="button" aria-pressed="false">Draft</button>
+            </div>
+            <select class="filter-select" aria-label="Background handling">
+              <option>Require removable background</option>
+              <option>Allow transparent source</option>
+              <option>Flag busy background</option>
+            </select>
+          </div>
+          <div class="tool-group icon-tool-group" role="group" aria-label="Upload quick actions">
+            <button class="icon-button icon-upload" type="button" aria-label="Choose artwork" data-upload-trigger></button>
+            <button class="icon-button icon-check" type="button" aria-label="Validate selected artwork" data-validate-trigger></button>
+            <button class="icon-button icon-alert" type="button" aria-label="Focus intake warnings" data-focus-target="[data-upload-feedback]"></button>
+          </div>
+        </div>
+
+        <div class="layout-grid">
+          <section class="panel upload-panel" aria-labelledby="upload-title">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Artwork file</p>
+                <h2 id="upload-title">Secure intake lane</h2>
+                <p>Select artwork and validate type, size, and dimensions before layer analysis.</p>
+              </div>
+              <span class="status info" data-upload-status>Awaiting file</span>
+            </div>
+            <label class="dropzone" data-upload-dropzone>
+              <span class="drop-icon" aria-hidden="true"></span>
+              <strong>Drop character or object artwork here</strong>
+              <span>
+                PNG, JPEG, WebP, AVIF, TIFF, or BMP. Use one centered subject with clear visible parts and a removable
+                or transparent background. Select up to 12 files for bounded batch preparation.
+              </span>
+              <input
+                aria-label="Choose artwork file"
+                type="file"
+                multiple
+                data-artwork-input
+              />
+            </label>
+            <div class="upload-feedback" data-upload-feedback role="status" aria-live="polite">
+              No artwork selected yet. Choose a source image to begin validation.
+            </div>
+            <div class="single-export-summary batch-summary" data-single-export hidden></div>
+            <div class="batch-summary" data-batch-summary hidden></div>
+            <div class="intake-settings" aria-label="Preparation subject settings">
+              <label>
+                <span>Subject type</span>
+                <select data-subject-type>
+                  <option value="character">Character</option>
+                  <option value="animal">Animal</option>
+                  <option value="object">Object</option>
+                  <option value="text">Text or word art</option>
+                </select>
+              </label>
+              <label>
+                <span>Text content</span>
+                <input
+                  type="text"
+                  data-text-source
+                  maxlength="120"
+                  placeholder="Letters to split when Text is selected"
+                />
+              </label>
+            </div>
+            <div class="upload-preview" data-upload-preview hidden>
+              <img alt="Selected artwork preview" data-upload-preview-image />
+              <dl aria-label="Selected artwork details">
+                <div>
+                  <dt>File</dt>
+                  <dd data-upload-file>Not selected</dd>
+                </div>
+                <div>
+                  <dt>Type</dt>
+                  <dd data-upload-type>-</dd>
+                </div>
+                <div>
+                  <dt>Size</dt>
+                  <dd data-upload-size>-</dd>
+                </div>
+                <div>
+                  <dt>Dimensions</dt>
+                  <dd data-upload-dimensions>-</dd>
+                </div>
+                <div>
+                  <dt>Subject</dt>
+                  <dd data-upload-subject>-</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="tool-strip" aria-label="Upload settings">
+              <span>Max 25 MB</span>
+              <span>8192 px edge</span>
+              <span>One clear subject</span>
+              <span>PSD prep data only</span>
+            </div>
+          </section>
+
+          <aside class="stacked-panels">
+            <section class="panel" aria-labelledby="requirements-title">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Validation requirements</p>
+                  <h2 id="requirements-title">Entry gates</h2>
+                  <p>Files outside these bounds stay out of the PSD pipeline.</p>
+                </div>
+              </div>
+              <ul class="check-list">
+                <li>Maximum 25 MB source image.</li>
+                <li>Maximum 8192 px width or height.</li>
+                <li>One clear character or object per image for best layer splitting.</li>
+                <li>Transparent or removable background preferred.</li>
+                <li>Metadata is ignored for trust and privacy.</li>
+              </ul>
+            </section>
+
+            <section class="panel visual-card" aria-labelledby="promo-title">
+              <figure class="promo-visual mascot-card">
+                <picture>
+                  <source srcset="./assets/layer-studio-mascot.jpg" type="image/jpeg" />
+                  <img
+                    src="./assets/layer-studio-mascot.png"
+                    alt="3D anime mascot showing separate artwork layer cards"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </figure>
+              <div>
+                <p class="eyebrow">Visual layer prep</p>
+                <h2 id="promo-title">See the character as editable parts before export.</h2>
+                <p>
+                  The preview flow keeps every head, eye, mouth, hand, leg, accessory, and text layer visible before the PSD
+                  package is created.
+                </p>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="queue-title">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Next checks</p>
+                  <h2 id="queue-title">Automated review</h2>
+                  <p>What the app validates before preview.</p>
+                </div>
+              </div>
+              <div class="activity-list">
+                <article class="activity-item">
+                  <div>
+                    <strong>Format scan</strong>
+                    <p>Confirm image MIME type, extension, and readable dimensions.</p>
+                  </div>
+                  <span class="status warn">Pending</span>
+                </article>
+                <article class="activity-item">
+                  <div>
+                    <strong>Canvas bounds</strong>
+                    <p>Check aspect ratio, empty margins, and crop risk.</p>
+                  </div>
+                  <span class="status warn">Pending</span>
+                </article>
+                <article class="activity-item">
+                  <div>
+                    <strong>Background policy</strong>
+                    <p>Flag busy scenes before layer extraction starts.</p>
+                  </div>
+                  <span class="status warn">Strict</span>
+                </article>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="panel" aria-labelledby="states-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Operator states</p>
+              <h2 id="states-title">Intake feedback</h2>
+              <p>Live states keep file review predictable before layer analysis begins.</p>
+            </div>
+            <span class="status info">Preview</span>
+          </div>
+          <div class="state-grid">
+            <article class="state-card" aria-label="Loading state">
+              <strong>Scanning source</strong>
+              <span class="skeleton-line"></span>
+              <span class="skeleton-line short"></span>
+              <p>Validating dimensions, MIME type, and size limits.</p>
+            </article>
+            <article class="state-card" aria-label="Empty state">
+              <span class="empty-icon" aria-hidden="true"></span>
+              <strong>No artwork selected</strong>
+              <p>Choose one centered character or object image to start a PSD preparation job.</p>
+            </article>
+            <article class="state-card" aria-label="Review state">
+              <span class="review-icon" aria-hidden="true"></span>
+              <strong>Review required</strong>
+              <p>Busy backgrounds or cropped limbs pause the analysis lane for operator review.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

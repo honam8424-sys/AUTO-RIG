@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects | AI Layer Studio</title>
+    <meta name="description" content="Review artwork layer preparation projects and PSD export history." />
+    <link rel="canonical" href="https://ai-layer-studio.local/projects.html" />
+    <meta property="og:title" content="Projects | AI Layer Studio" />
+    <meta
+      property="og:description"
+      content="Review artwork sources, layer manifests, validation reports, and PSD export outcomes."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ai-layer-studio.local/projects.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Projects",
+        "description": "Artwork source-to-PSD layer preparation portfolio."
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" data-sidebar data-current="projects" aria-label="Primary navigation"></aside>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Layer preparation history</p>
+            <h1 id="page-title">Artwork-to-PSD project portfolio</h1>
+            <p class="summary">
+              Keep source files, layer manifests, Adobe naming reports, and export outcomes visible
+              for fast rework and PSD delivery.
+            </p>
+          </div>
+          <a class="button primary-action" href="./upload.html">
+            <span class="button-icon icon-upload" aria-hidden="true"></span>
+            Add artwork
+          </a>
+        </header>
+
+        <div class="tool-row" aria-label="Project list tools">
+          <div class="tool-group" role="group" aria-label="Project status filter">
+            <div class="segmented-control" aria-label="Project status">
+              <button type="button" aria-pressed="true">All</button>
+              <button type="button" aria-pressed="false">Packageable</button>
+              <button type="button" aria-pressed="false">Review</button>
+              <button type="button" aria-pressed="false">Queued</button>
+            </div>
+            <select class="filter-select" aria-label="Project list density">
+              <option>Compact rows</option>
+              <option>Detailed rows</option>
+              <option>Warnings first</option>
+            </select>
+          </div>
+          <div class="tool-group icon-tool-group" role="group" aria-label="Project quick actions">
+            <button class="icon-button icon-folder" type="button" aria-label="Open layer preview" data-tool-action="preview"></button>
+            <button class="icon-button icon-check" type="button" aria-label="Open export package view" data-tool-action="export"></button>
+            <button class="icon-button icon-upload" type="button" aria-label="Upload new artwork" data-tool-action="upload"></button>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric metric-green">
+            <span class="metric-icon icon-check" aria-hidden="true"></span>
+            <span>Package-ready projects</span>
+            <strong data-project-package-ready>0</strong>
+            <small>Waiting for processed layer manifests</small>
+          </article>
+          <article class="metric metric-amber">
+            <span class="metric-icon icon-alert" aria-hidden="true"></span>
+            <span>Needs review</span>
+            <strong data-project-needs-review>0</strong>
+            <small>No reviewed warnings loaded yet</small>
+          </article>
+          <article class="metric metric-blue">
+            <span class="metric-icon icon-bolt" aria-hidden="true"></span>
+            <span>Analysis lane</span>
+            <strong data-project-analysis-lane>Pending</strong>
+            <small>Upload artwork to start layer splitting</small>
+          </article>
+        </div>
+
+        <section class="studio-strip" aria-labelledby="studio-strip-title">
+          <div class="studio-strip-copy">
+            <p class="eyebrow">Studio delivery board</p>
+            <h2 id="studio-strip-title">Project history that reads like a production queue</h2>
+            <p>
+              Recent sources, readiness checks, and PSD package outcomes stay grouped so repeat
+              deliveries can be reviewed without opening every file.
+            </p>
+          </div>
+          <div class="portfolio-ribbon" aria-label="Project readiness and PSD delivery stages">
+            <article>
+              <span class="portfolio-token token-source" aria-hidden="true"></span>
+              <strong>Intake</strong>
+              <small>Source verified</small>
+            </article>
+            <article>
+              <span class="portfolio-token token-review" aria-hidden="true"></span>
+              <strong>Review</strong>
+              <small>Warnings grouped</small>
+            </article>
+            <article>
+              <span class="portfolio-token token-delivery" aria-hidden="true"></span>
+              <strong>Delivery</strong>
+              <small>PSD package ready</small>
+            </article>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel" aria-labelledby="projects-title">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Recent work</p>
+                <h2 id="projects-title">Layer preparation rows</h2>
+                <p>Dense rows for scanning source files, layer manifests, and PSD readiness.</p>
+              </div>
+            </div>
+            <div class="project-list" data-project-list>
+              <article>
+                <div>
+                  <strong>No processed artwork yet</strong>
+                  <span>Upload artwork and run Process Image to create project rows from real layer manifests.</span>
+                </div>
+                <span class="status info">Pending</span>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel" aria-labelledby="settings-title">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Project settings</p>
+                <h2 id="settings-title">Studio defaults</h2>
+                <p>Settings show the layer naming and compatibility defaults that keep exports consistent.</p>
+              </div>
+            </div>
+            <div class="settings-list">
+              <label>
+                <span>Export target</span>
+                <select aria-label="Export target">
+                  <option>Photoshop PSD</option>
+                  <option>After Effects PSD</option>
+                  <option>Character Animator PSD</option>
+                  <option>Illustrator PSD</option>
+                </select>
+              </label>
+              <label>
+                <span>Review mode</span>
+                <select aria-label="Review mode">
+                  <option>Strict warnings</option>
+                  <option>Allow minor warnings</option>
+                </select>
+              </label>
+              <label class="toggle-row">
+                <span>Require mouth layer</span>
+                <input type="checkbox" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Normalize Adobe names</span>
+                <input type="checkbox" checked />
+              </label>
+            </div>
+          </aside>
+        </div>
+
+        <section class="panel" aria-labelledby="portfolio-states-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Portfolio states</p>
+              <h2 id="portfolio-states-title">Preparation visibility</h2>
+              <p>Project history remains useful while artwork loads, filters are empty, or layers need review.</p>
+            </div>
+          </div>
+          <div class="state-grid">
+            <article class="state-card" aria-label="Project list loading state">
+              <strong>Loading projects</strong>
+              <span class="skeleton-line"></span>
+              <span class="skeleton-line short"></span>
+              <p>Fetching source, analysis, and export records.</p>
+            </article>
+            <article class="state-card" aria-label="No matching projects state">
+              <span class="empty-icon" aria-hidden="true"></span>
+              <strong>No matches</strong>
+              <p>Adjust status filters or upload a new artwork source.</p>
+            </article>
+            <article class="state-card" aria-label="Projects need review state">
+              <span class="review-icon" aria-hidden="true"></span>
+              <strong>Review needed</strong>
+              <p>Depth, naming, and export warnings appear here only after processing real artwork.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Layer Studio</title>
+    <meta
+      name="description"
+      content="Upload character or object artwork, split it into named ordered layers, and export Adobe-ready PSD files."
+    />
+    <link rel="canonical" href="https://ai-layer-studio.local/index.html" />
+    <meta property="og:title" content="AI Layer Studio" />
+    <meta
+      property="og:description"
+      content="Prepare character and object artwork for Photoshop, After Effects, and Character Animator PSD workflows."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ai-layer-studio.local/index.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AI Layer Studio",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "description": "Artwork-to-layer-to-PSD preparation workflow for character and object artwork."
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" data-sidebar data-current="dashboard" aria-label="Primary navigation"></aside>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Adobe layer preparation</p>
+            <h1 id="page-title">Turn character artwork into clean PSD layers in one focused flow</h1>
+            <p class="summary">
+              Upload PNG, JPEG, WebP, AVIF, TIFF, or BMP artwork and move from a flat image to named,
+              ordered, Adobe-ready layers with clear preview, review, and export evidence.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="button secondary" href="./projects.html">
+              <span class="button-icon icon-folder" aria-hidden="true"></span>
+              Projects
+            </a>
+            <a class="button primary-action" href="./upload.html">
+              <span class="button-icon icon-upload" aria-hidden="true"></span>
+              New character
+            </a>
+          </div>
+        </header>
+
+        <div class="tool-row" aria-label="Layer preparation tools">
+          <div class="tool-group" role="group" aria-label="Layer preparation view">
+            <div class="segmented-control" aria-label="Layer preparation filter">
+              <button type="button" aria-pressed="true">All files</button>
+              <button type="button" aria-pressed="false">PSD package</button>
+              <button type="button" aria-pressed="false">Needs layer review</button>
+            </div>
+            <select class="filter-select" aria-label="Sort layer preparation work">
+              <option>Sort by readiness</option>
+              <option>Sort by newest upload</option>
+              <option>Sort by layer warning count</option>
+            </select>
+          </div>
+          <div class="tool-group icon-tool-group" role="group" aria-label="Layer preparation actions">
+            <button class="icon-button icon-check" type="button" aria-label="Open project portfolio" data-tool-action="projects"></button>
+            <button class="icon-button icon-alert" type="button" aria-label="Focus layer warning summary" data-focus-target="[data-dashboard-warnings]"></button>
+            <button class="icon-button icon-export" type="button" aria-label="Open PSD export handoff" data-tool-action="export"></button>
+          </div>
+        </div>
+
+        <section class="operations-hero" aria-labelledby="hero-title">
+          <figure class="promo-visual hero-promo">
+            <picture>
+              <source srcset="./assets/layer-studio-hero.jpg" type="image/jpeg" />
+              <img
+                src="./assets/layer-studio-hero.png"
+                alt="3D anime character artwork split into floating PSD preparation layers"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+          <div class="pipeline-map compact-map" aria-hidden="true">
+            <span class="map-chip chip-source">Source</span>
+            <span class="map-chip chip-ai">Split layers</span>
+            <span class="map-chip chip-review">Name/order</span>
+            <span class="map-chip chip-psd">PSD</span>
+            <span class="map-line"></span>
+            <span class="map-node node-one"></span>
+            <span class="map-node node-two"></span>
+            <span class="map-node node-three"></span>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">Current layer-prep baseline</p>
+            <h2 id="hero-title">A production-style prep lane for creators who need clean rigs faster.</h2>
+            <p>
+              The workflow validates artwork, separates visible regions, names layers with Adobe-safe rules,
+              highlights review issues, and packages a PSD handoff with manifests creators can trust.
+            </p>
+            <dl class="hero-stats" aria-label="Current queue summary">
+              <div>
+                <dt>Packageable</dt>
+                <dd data-dashboard-ready>Pending</dd>
+              </div>
+              <div>
+                <dt>Review</dt>
+                <dd data-dashboard-review>Pending</dd>
+              </div>
+              <div>
+                <dt>Source</dt>
+                <dd data-dashboard-source>Upload</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="metric-grid">
+          <article class="metric metric-blue">
+            <span class="metric-icon icon-shield" aria-hidden="true"></span>
+            <span>Export readiness</span>
+            <strong data-dashboard-export-readiness>Pending</strong>
+            <small>Based on layer manifest checks</small>
+          </article>
+          <article class="metric metric-green">
+            <span class="metric-icon icon-bolt" aria-hidden="true"></span>
+            <span>Median processing</span>
+            <strong data-dashboard-processing>Awaiting source</strong>
+            <small>Client intake validates before analysis</small>
+          </article>
+          <article class="metric metric-violet">
+            <span class="metric-icon icon-check" aria-hidden="true"></span>
+            <span>PSD compatibility</span>
+            <strong data-dashboard-compatibility>Not verified</strong>
+            <small>Photoshop, AE, Character Animator, Illustrator</small>
+          </article>
+          <article class="metric metric-amber">
+            <span class="metric-icon icon-alert" aria-hidden="true"></span>
+            <span>Open warnings</span>
+            <strong data-dashboard-warnings>Pending</strong>
+            <small>Warnings appear after layer analysis</small>
+          </article>
+        </div>
+
+        <section class="panel" aria-labelledby="columns-title">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Preparation columns</p>
+              <h2 id="columns-title">Artwork-to-layer lanes</h2>
+            </div>
+            <div class="tool-group icon-tool-group" role="group" aria-label="Column tools">
+              <button class="icon-button icon-upload" type="button" aria-label="Add artwork for layer preparation" data-tool-action="upload"></button>
+              <button class="icon-button icon-check" type="button" aria-label="Focus preparation steps" data-focus-target="#queue-title"></button>
+            </div>
+          </div>
+          <div class="column-grid">
+            <article class="column-card">
+              <h3>Intake</h3>
+              <div class="compact-list">
+                <article>
+                  <strong>Upload artwork</strong>
+                  <span>Choose a source image before validation starts</span>
+                </article>
+                <article>
+                  <strong>Process Image</strong>
+                  <span>Layer splitting starts after intake validation</span>
+                </article>
+              </div>
+            </article>
+            <article class="column-card">
+              <h3>Layer review</h3>
+              <div class="compact-list">
+                <article>
+                  <strong>No review rows yet</strong>
+                  <span>Warnings appear after a layer manifest is created</span>
+                </article>
+                <article>
+                  <strong>Manual checks pending</strong>
+                  <span>Names, order, and notes unlock after processing</span>
+                </article>
+              </div>
+            </article>
+            <article class="column-card">
+              <h3>PSD package</h3>
+              <div class="compact-list">
+                <article>
+                  <strong>No package yet</strong>
+                  <span>Reviewed manifests create Adobe-ready PSD packages</span>
+                </article>
+                <article>
+                  <strong>Export evidence pending</strong>
+                  <span>PSD parser and readiness reports appear after processing</span>
+                </article>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel" aria-labelledby="queue-title">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Core workflow</p>
+                <h2 id="queue-title">Image-to-PSD state</h2>
+              </div>
+              <span class="status warn">Source required</span>
+            </div>
+            <ol class="workflow-list">
+              <li>
+                <span>1</span>
+                <div>
+                  <strong>Upload intake</strong>
+                  <p>Validate source format, dimensions, file size, and background policy.</p>
+                </div>
+              </li>
+              <li>
+                <span>2</span>
+                <div>
+                  <strong>Split and classify layers</strong>
+                  <p>Detect visible regions, assign categories, and produce stack order.</p>
+                </div>
+              </li>
+              <li>
+                <span>3</span>
+                <div>
+                  <strong>Name and order review</strong>
+                  <p>Resolve warnings that affect Adobe-safe names, depth order, or rig readiness.</p>
+                </div>
+              </li>
+              <li>
+                <span>4</span>
+                <div>
+                  <strong>PSD package</strong>
+                  <p>Export layered PSD plus validation manifest for production handoff.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <aside class="panel" aria-labelledby="quality-title">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Quality signals</p>
+                <h2 id="quality-title">Review focus</h2>
+              </div>
+            </div>
+            <div class="activity-list compact">
+              <article class="activity-item">
+                <div>
+                  <strong>Hand depth ordering</strong>
+                  <p>Depth-order checks appear after layer analysis.</p>
+                </div>
+                <span class="status warn">Pending</span>
+              </article>
+              <article class="activity-item">
+                <div>
+                  <strong>Background policy</strong>
+                  <p>Upload intake must inspect source image dimensions and format first.</p>
+                </div>
+                <span class="status info">Waiting</span>
+              </article>
+              <article class="activity-item">
+                <div>
+                  <strong>Name contract</strong>
+                  <p>Adobe prefixes are normalized once real layer names exist.</p>
+                </div>
+                <span class="status info">Waiting</span>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
